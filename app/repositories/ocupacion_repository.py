@@ -1,0 +1,89 @@
+from sqlalchemy.orm import Session
+from sqlalchemy import and_, or_, func
+from datetime import datetime
+from app.models.models import Ocupacion
+from app.schemas.schemas import OcupacionCreate
+from typing import Optional
+
+
+class OcupacionRepository:
+
+    def __init__(self, db: Session):
+        self.db = db
+
+    def get_all(self, solo_activas: bool = False) -> list[Ocupacion]:
+        query = self.db.query(Ocupacion)
+        if solo_activas:
+            query = query.filter(Ocupacion.activa == True)
+        return query.order_by(Ocupacion.inicio.desc()).all()
+
+    def get_by_id(self, ocupacion_id: int) -> Optional[Ocupacion]:
+        return self.db.query(Ocupacion).filter(Ocupacion.id == ocupacion_id).first()
+
+    def get_activa_por_espacio(self, espacio_id: int) -> Optional[Ocupacion]:
+        return (
+            self.db.query(Ocupacion)
+            .filter(Ocupacion.espacio_id == espacio_id, Ocupacion.activa == True)
+            .first()
+        )
+
+    def get_por_patente(self, patente: str) -> list[Ocupacion]:
+        return (
+            self.db.query(Ocupacion)
+            .filter(Ocupacion.patente == patente.upper())
+            .order_by(Ocupacion.inicio.desc())
+            .all()
+        )
+
+    from sqlalchemy import and_, or_, func
+
+    def hay_solapamiento(self, espacio_id: int, inicio: datetime, fin: datetime, excluir_id: Optional[int] = None) -> bool:
+        fin_ocupacion = Ocupacion.inicio + func.make_interval(
+            0, 0, 0, 0, 0, Ocupacion.duracion_minutos
+        )
+
+        query = self.db.query(Ocupacion).filter(
+            Ocupacion.espacio_id == espacio_id,
+            Ocupacion.activa == True,
+            or_(
+                and_(Ocupacion.inicio <= inicio, inicio < fin_ocupacion),
+                and_(inicio <= Ocupacion.inicio, Ocupacion.inicio < fin),
+            )
+        )
+
+        if excluir_id:
+            query = query.filter(Ocupacion.id != excluir_id)
+
+        return query.first() is not None
+
+    def get_espacios_ocupados_en_rango(self, desde: datetime, hasta: datetime) -> list[int]:
+        """Retorna IDs de espacios ocupados en el rango de tiempo dado."""
+        from sqlalchemy import func, cast
+        from sqlalchemy.dialects.postgresql import INTERVAL
+
+        ocupaciones = (
+            self.db.query(Ocupacion.espacio_id)
+            .filter(
+                Ocupacion.activa == True,
+                Ocupacion.inicio < hasta,
+                (Ocupacion.inicio + func.make_interval(0, 0, 0, 0, 0, Ocupacion.duracion_minutos)) > desde,
+            )
+            .all()
+        )
+        return [o.espacio_id for o in ocupaciones]
+
+    def create(self, data: OcupacionCreate) -> Ocupacion:
+        ocupacion = Ocupacion(**data.model_dump())
+        self.db.add(ocupacion)
+        self.db.commit()
+        self.db.refresh(ocupacion)
+        return ocupacion
+
+    def finalizar(self, ocupacion: Ocupacion, fin_real: Optional[datetime] = None) -> Ocupacion:
+        ocupacion.fin_real = fin_real or datetime.now()
+        ocupacion.activa = False
+        self.db.commit()
+        self.db.refresh(ocupacion)
+        return ocupacion
+
+

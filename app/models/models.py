@@ -1,0 +1,48 @@
+from sqlalchemy import Column, Integer, String, Boolean, DateTime, ForeignKey, UniqueConstraint
+from sqlalchemy.orm import relationship
+from datetime import datetime
+from app.database import Base
+
+
+class Calle(Base):
+    __tablename__ = "calles"
+
+    id = Column(Integer, primary_key=True, index=True)
+    nombre = Column(String(100), nullable=False, unique=True)
+    descripcion = Column(String(255), nullable=True)
+
+    espacios = relationship("Espacio", back_populates="calle", cascade="all, delete-orphan")
+
+
+class Espacio(Base):
+    __tablename__ = "espacios"
+
+    id = Column(Integer, primary_key=True, index=True)
+    numero = Column(Integer, nullable=False)
+    calle_id = Column(Integer, ForeignKey("calles.id"), nullable=False)
+    activo = Column(Boolean, default=True, nullable=False)
+    descripcion = Column(String(255), nullable=True)
+
+    __table_args__ = (
+        UniqueConstraint("numero", "calle_id", name="uq_numero_calle"),
+    )
+
+    calle = relationship("Calle", back_populates="espacios")
+    ocupaciones = relationship("Ocupacion", back_populates="espacio")
+
+
+class Ocupacion(Base):
+    __tablename__ = "ocupaciones"
+
+    id = Column(Integer, primary_key=True, index=True)
+    espacio_id = Column(Integer, ForeignKey("espacios.id"), nullable=False)
+    patente = Column(String(20), nullable=False)
+    inicio = Column(DateTime, nullable=False)
+    duracion_minutos = Column(Integer, nullable=False)  # duración prevista
+    fin_real = Column(DateTime, nullable=True)  # cuando se registra la salida
+    activa = Column(Boolean, default=True, nullable=False)
+    creado_en = Column(DateTime, default=datetime.now)
+
+    espacio = relationship("Espacio", back_populates="ocupaciones")
+
+
