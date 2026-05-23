@@ -12,6 +12,7 @@ class CalleCreate(BaseModel):
 class CalleUpdate(BaseModel):
     nombre: Optional[str] = Field(None, min_length=1, max_length=100)
     descripcion: Optional[str] = None
+    activo: Optional[bool] = None
 
 
 class CalleResponse(BaseModel):
@@ -20,7 +21,6 @@ class CalleResponse(BaseModel):
     descripcion: Optional[str]
 
     model_config = {"from_attributes": True}
-
 
 # ── Espacio ───────────────────────────────────────────────
 class EspacioCreate(BaseModel):

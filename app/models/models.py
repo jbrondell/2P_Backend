@@ -10,6 +10,7 @@ class Calle(Base):
     id = Column(Integer, primary_key=True, index=True)
     nombre = Column(String(100), nullable=False, unique=True)
     descripcion = Column(String(255), nullable=True)
+    activo = Column(Boolean, default=True, nullable=True)
 
     espacios = relationship("Espacio", back_populates="calle", cascade="all, delete-orphan")
 
