@@ -30,3 +30,7 @@ def actualizar_calle(calle_id: int, data: CalleUpdate, db: Session = Depends(get
 @router.delete("/{calle_id}", status_code=status.HTTP_204_NO_CONTENT)
 def eliminar_calle(calle_id: int, db: Session = Depends(get_db)):
     CalleService(db).eliminar(calle_id)
+
+@router.patch("/{calle_id}/desactivar")
+def desactivar_calle(calle_id: int, db:Session = Depends(get_db)):
+    return CalleService(db).desactivar(calle_id)

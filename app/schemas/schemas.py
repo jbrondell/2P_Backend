@@ -1,6 +1,13 @@
 from pydantic import BaseModel, Field, field_validator, field_serializer
 from datetime import datetime
 from typing import Optional
+from enum import Enum
+
+
+class UnidadTiempo(str, Enum):
+    minutos = "minutos"
+    horas = "horas"
+    dias = "dias"
 
 
 # ── Calle ────────────────────────────────────────────────
@@ -12,6 +19,7 @@ class CalleCreate(BaseModel):
 class CalleUpdate(BaseModel):
     nombre: Optional[str] = Field(None, min_length=1, max_length=100)
     descripcion: Optional[str] = None
+    activo: Optional[bool] = None
 
 
 class CalleResponse(BaseModel):
@@ -20,7 +28,6 @@ class CalleResponse(BaseModel):
     descripcion: Optional[str]
 
     model_config = {"from_attributes": True}
-
 
 # ── Espacio ───────────────────────────────────────────────
 class EspacioCreate(BaseModel):
@@ -60,7 +67,8 @@ class OcupacionCreate(BaseModel):
     espacio_id: int
     patente: str = Field(..., min_length=1, max_length=20)
     inicio: datetime
-    duracion_minutos: int = Field(..., gt=0, le=1440)  # máximo 24hs
+    duracion: int = Field(..., gt=0, description="Valor de la duración (entero positivo)")
+    unidad_tiempo: UnidadTiempo = Field(default=UnidadTiempo.minutos, description="Unidad de tiempo: minutos, horas o dias")
 
     @field_validator("patente")
     @classmethod
@@ -78,6 +86,7 @@ class OcupacionResponse(BaseModel):
     patente: str
     inicio: datetime
     duracion_minutos: int
+    unidad_tiempo: Optional[str] = None
     fin_real: Optional[datetime]
     activa: bool
     creado_en: datetime

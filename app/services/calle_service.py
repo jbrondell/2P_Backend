@@ -45,3 +45,8 @@ class CalleService:
                 detail="No se puede eliminar una calle que tiene espacios asociados"
             )
         self.repo.delete(calle)
+    
+    def desactivar(self, calle_id:int):
+        calle = self.obtener(calle_id)
+        calle = self.repo.update(calle, CalleUpdate(activo=False))
+        return { "message": f"Calle {calle.nombre} desactivada exitosamente."  }

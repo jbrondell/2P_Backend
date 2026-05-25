@@ -10,6 +10,7 @@ class Calle(Base):
     id = Column(Integer, primary_key=True, index=True)
     nombre = Column(String(100), nullable=False, unique=True)
     descripcion = Column(String(255), nullable=True)
+    activo = Column(Boolean, default=True, nullable=True)
 
     espacios = relationship("Espacio", back_populates="calle", cascade="all, delete-orphan")
 
@@ -38,8 +39,9 @@ class Ocupacion(Base):
     espacio_id = Column(Integer, ForeignKey("espacios.id"), nullable=False)
     patente = Column(String(20), nullable=False)
     inicio = Column(DateTime, nullable=False)
-    duracion_minutos = Column(Integer, nullable=False)  # duración prevista
-    fin_real = Column(DateTime, nullable=True)  # cuando se registra la salida
+    duracion_minutos = Column(Integer, nullable=False)  # duración prevista en minutos
+    unidad_tiempo = Column(String(10), nullable=True)   # unidad original: minutos, horas, dias
+    fin_real = Column(DateTime, nullable=True)          # cuando se registra la salida
     activa = Column(Boolean, default=True, nullable=False)
     creado_en = Column(DateTime, default=datetime.now)
 

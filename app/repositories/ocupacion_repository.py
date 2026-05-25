@@ -79,6 +79,18 @@ class OcupacionRepository:
         self.db.refresh(ocupacion)
         return ocupacion
 
+    def create_from_dict(self, data: dict) -> Ocupacion:
+        """Crea una ocupación a partir de un dict con duracion_minutos ya calculado."""
+        # Eliminar campos que no existen en el modelo
+        campos_modelo = {c.name for c in Ocupacion.__table__.columns}
+        data_filtrado = {k: v for k, v in data.items() if k in campos_modelo}
+        ocupacion = Ocupacion(**data_filtrado)
+        self.db.add(ocupacion)
+        self.db.commit()
+        self.db.refresh(ocupacion)
+        return ocupacion
+
+
     def finalizar(self, ocupacion: Ocupacion, fin_real: Optional[datetime] = None) -> Ocupacion:
         ocupacion.fin_real = fin_real or datetime.now()
         ocupacion.activa = False
