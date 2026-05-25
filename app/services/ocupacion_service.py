@@ -3,8 +3,26 @@ from sqlalchemy.orm import Session
 from datetime import datetime, timedelta
 from app.repositories.ocupacion_repository import OcupacionRepository
 from app.repositories.espacio_repository import EspacioRepository
-from app.schemas.schemas import OcupacionCreate, OcupacionFinalizarRequest, DisponibilidadQuery
+from app.schemas.schemas import OcupacionCreate, OcupacionFinalizarRequest, DisponibilidadQuery, UnidadTiempo
 from app.models.models import Ocupacion, Espacio
+from app.config import settings
+
+
+# Factores de conversión a minutos
+CONVERSION_A_MINUTOS = {
+    UnidadTiempo.minutos: 1,
+    UnidadTiempo.horas: 60,
+    UnidadTiempo.dias: 1440,
+}
+
+# Límites máximos por unidad (leídos desde config)
+def _get_limite(unidad: UnidadTiempo) -> int:
+    limites = {
+        UnidadTiempo.minutos: settings.MAX_DURACION_MINUTOS,
+        UnidadTiempo.horas: settings.MAX_DURACION_HORAS,
+        UnidadTiempo.dias: settings.MAX_DURACION_DIAS,
+    }
+    return limites[unidad]
 
 
 class OcupacionService:
@@ -35,6 +53,19 @@ class OcupacionService:
                 detail="El espacio está desactivado y no puede ser ocupado"
             )
 
+        # Validar límite según unidad de tiempo elegida
+        unidad = data.unidad_tiempo
+        limite = _get_limite(unidad)
+        if data.duracion > limite:
+            raise HTTPException(
+                status_code=422,
+                detail=f"La duración máxima en {unidad.value} es {limite} {unidad.value}"
+            )
+
+        # Convertir duración a minutos para uso interno
+        factor = CONVERSION_A_MINUTOS[unidad]
+        duracion_minutos = data.duracion * factor
+
         # Hora local normal
         ahora = datetime.now()
         inicio = data.inicio
@@ -45,7 +76,7 @@ class OcupacionService:
                 detail="La fecha de inicio no puede ser en el pasado"
             )
 
-        fin_previsto = inicio + timedelta(minutes=data.duracion_minutos)
+        fin_previsto = inicio + timedelta(minutes=duracion_minutos)
 
         if self.repo.hay_solapamiento(data.espacio_id, inicio, fin_previsto):
             raise HTTPException(
@@ -53,7 +84,14 @@ class OcupacionService:
                 detail="El espacio ya tiene una ocupación en ese intervalo de tiempo"
             )
 
-        return self.repo.create(data)
+        # Inyectar duracion_minutos calculada antes de persistir
+        data_dict = data.model_dump()
+        data_dict["duracion_minutos"] = duracion_minutos
+        data_dict["unidad_tiempo"] = unidad.value
+
+        return self.repo.create_from_dict(data_dict)
+
+
 
     def finalizar(self, ocupacion_id: int, body: OcupacionFinalizarRequest) -> Ocupacion:
         ocupacion = self.obtener(ocupacion_id)
