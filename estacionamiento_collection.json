@@ -192,11 +192,68 @@
             "name": "Ocupaciones",
             "item": [
                 {
-                    "name": "Listar ocupaciones",
+                    "name": "finalizar_ocupacion_hora_actual",
+                    "request": {
+                        "method": "PATCH",
+                        "url": "{{base_url}}/ocupaciones/1/finalizar",
+                        "description": "Finaliza una ocupación usando la hora actual del servidor."
+                    }
+                },
+                {
+                    "name": "finalizar_ocupacion_hora_exacta",
+                    "request": {
+                        "method": "PATCH",
+                        "url": "{{base_url}}/ocupaciones/1/finalizar",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"fin_real\": \"2026-05-25T18:30:00\"\n}"
+                        },
+                        "description": "Finaliza una ocupación proporcionando una hora exacta manual."
+                    }
+                },
+                {
+                    "name": "obtener_ocupacion",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{base_url}}/ocupaciones/1",
+                        "description": "Obtiene el detalle de una ocupación por ID."
+                    }
+                },
+                {
+                    "name": "buscar_por_patente",
                     "request": {
                         "method": "GET",
                         "url": {
-                            "raw": "{{base_url}}/ocupaciones/",
+                            "raw": "{{base_url}}/ocupaciones/?patente=ABC123",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "ocupaciones",
+                                ""
+                            ],
+                            "query": [
+                                {
+                                    "key": "patente",
+                                    "value": "ABC123"
+                                }
+                            ]
+                        },
+                        "description": "Busca ocupaciones por la patente del vehículo."
+                    }
+                },
+                {
+                    "name": "ocupaciones_activas",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/ocupaciones/?solo_activas=true",
                             "host": [
                                 "{{base_url}}"
                             ],
@@ -207,27 +264,19 @@
                             "query": [
                                 {
                                     "key": "solo_activas",
-                                    "value": "true",
-                                    "description": "Mostrar solo las activas",
-                                    "disabled": true
-                                },
-                                {
-                                    "key": "patente",
-                                    "value": "ABC123",
-                                    "description": "Filtrar por patente",
-                                    "disabled": true
+                                    "value": "true"
                                 }
                             ]
                         },
-                        "description": "Lista todas las ocupaciones. Opcional: filtrar por solo_activas y/o patente."
+                        "description": "Lista únicamente las ocupaciones que están actualmente activas."
                     }
                 },
                 {
-                    "name": "Obtener ocupación",
+                    "name": "listar_ocupaciones",
                     "request": {
                         "method": "GET",
-                        "url": "{{base_url}}/ocupaciones/1",
-                        "description": "Devuelve el detalle de una ocupación por ID."
+                        "url": "{{base_url}}/ocupaciones/",
+                        "description": "Lista el historial completo de todas las ocupaciones registradas."
                     }
                 },
                 {
@@ -282,24 +331,6 @@
                             "raw": "{\n  \"espacio_id\": 1,\n  \"patente\": \"DEF456\",\n  \"inicio\": \"2026-05-25T17:00:00\",\n  \"duracion\": 7,\n  \"unidad_tiempo\": \"dias\"\n}"
                         },
                         "description": "Registra una ocupación con duración en días (máx: 30)."
-                    }
-                },
-                {
-                    "name": "Finalizar ocupación",
-                    "request": {
-                        "method": "PATCH",
-                        "url": "{{base_url}}/ocupaciones/1/finalizar",
-                        "header": [
-                            {
-                                "key": "Content-Type",
-                                "value": "application/json"
-                            }
-                        ],
-                        "body": {
-                            "mode": "raw",
-                            "raw": "{\n  \"fin_real\": \"2026-05-25T18:30:00\"\n}"
-                        },
-                        "description": "Finaliza una ocupación activa. Si no se envía fin_real, se usa la hora actual."
                     }
                 }
             ]
