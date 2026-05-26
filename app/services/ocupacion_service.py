@@ -184,7 +184,16 @@ class OcupacionService:
                 detail="La ocupación ya fue cancelada"
             )
 
-        return self.repo.cancelar(ocupacion)
+        fin_cancelacion = None
+        if ocupacion.estado == EstadoOcupacion.activa.value:
+            fin_cancelacion = body.fin_real or datetime.now()
+            if fin_cancelacion <= ocupacion.inicio:
+                raise HTTPException(
+                    status_code=422,
+                    detail="La fecha de cancelación debe ser posterior al inicio"
+                )
+
+        return self.repo.cancelar(ocupacion, fin_cancelacion)
 
     def espacios_disponibles(self, query: DisponibilidadQuery) -> list[Espacio]:
         self._sincronizar_estados()

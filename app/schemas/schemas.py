@@ -137,6 +137,7 @@ class OcupacionFinalizarRequest(BaseModel):
 
 
 class OcupacionCancelarRequest(BaseModel):
+    fin_real: Optional[datetime] = None
     motivo: Optional[str] = Field(None, max_length=255)
 
 

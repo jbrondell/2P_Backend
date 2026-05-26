@@ -136,7 +136,9 @@ class OcupacionRepository:
         self.db.refresh(ocupacion)
         return ocupacion
 
-    def cancelar(self, ocupacion: Ocupacion) -> Ocupacion:
+    def cancelar(self, ocupacion: Ocupacion, fin_real: Optional[datetime] = None) -> Ocupacion:
+        if fin_real is not None:
+            ocupacion.fin_real = fin_real
         ocupacion.estado = "CANCELADA"
         ocupacion.activa = False
         self.db.commit()
