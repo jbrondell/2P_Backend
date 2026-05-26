@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from app.database import engine, Base
 from app.routers.calles import router as calles_router
 from app.routers.espacios import router as espacios_router
+from app.routers.vehiculos import router as vehiculos_router
 from app.routers.ocupaciones import router as ocupaciones_router, router_disponibilidad
 
 # Crea las tablas si no existen (para desarrollo)
@@ -15,6 +16,7 @@ app = FastAPI(
 
 app.include_router(calles_router)
 app.include_router(espacios_router)
+app.include_router(vehiculos_router)
 app.include_router(ocupaciones_router)
 app.include_router(router_disponibilidad)
 

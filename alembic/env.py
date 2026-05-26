@@ -1,7 +1,7 @@
 from logging.config import fileConfig
 from app.database import Base
 
-from app.models.models import Calle, Espacio, Ocupacion
+from app.models.models import Calle, Espacio, Ocupacion, Vehiculo
  
 
 from sqlalchemy import engine_from_config

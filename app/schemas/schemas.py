@@ -10,6 +10,13 @@ class UnidadTiempo(str, Enum):
     dias = "dias"
 
 
+class EstadoOcupacion(str, Enum):
+    programada = "PROGRAMADA"
+    activa = "ACTIVA"
+    finalizada = "FINALIZADA"
+    cancelada = "CANCELADA"
+
+
 # ── Calle ────────────────────────────────────────────────
 class CalleCreate(BaseModel):
     nombre: str = Field(..., min_length=1, max_length=100)
@@ -26,6 +33,7 @@ class CalleResponse(BaseModel):
     id: int
     nombre: str
     descripcion: Optional[str]
+    activo: bool
 
     model_config = {"from_attributes": True}
 
@@ -62,6 +70,48 @@ class EspacioDisponibleResponse(BaseModel):
     model_config = {"from_attributes": True}
 
 
+# ── Vehiculo ──────────────────────────────────────────────
+class VehiculoCreate(BaseModel):
+    patente: str = Field(..., min_length=1, max_length=20)
+    marca: Optional[str] = Field(None, max_length=50)
+    modelo: Optional[str] = Field(None, max_length=50)
+    color: Optional[str] = Field(None, max_length=30)
+
+    @field_validator("patente")
+    @classmethod
+    def patente_upper(cls, v: str) -> str:
+        return v.strip().upper()
+
+
+class VehiculoUpdate(BaseModel):
+    patente: Optional[str] = Field(None, min_length=1, max_length=20)
+    marca: Optional[str] = Field(None, max_length=50)
+    modelo: Optional[str] = Field(None, max_length=50)
+    color: Optional[str] = Field(None, max_length=30)
+    activo: Optional[bool] = None
+
+    @field_validator("patente")
+    @classmethod
+    def patente_upper(cls, v: Optional[str]) -> Optional[str]:
+        return v.strip().upper() if v is not None else v
+
+
+class VehiculoResponse(BaseModel):
+    id: int
+    patente: str
+    marca: Optional[str]
+    modelo: Optional[str]
+    color: Optional[str]
+    activo: bool
+    creado_en: datetime
+
+    @field_serializer("creado_en")
+    def serialize_datetime(self, value):
+        return value.strftime("%Y-%m-%d %H:%M:%S")
+
+    model_config = {"from_attributes": True}
+
+
 # ── Ocupacion ─────────────────────────────────────────────
 class OcupacionCreate(BaseModel):
     espacio_id: int
@@ -80,17 +130,24 @@ class OcupacionFinalizarRequest(BaseModel):
     fin_real: Optional[datetime] = None  # si no se envía, se usa la hora actual
 
 
+class OcupacionCancelarRequest(BaseModel):
+    motivo: Optional[str] = Field(None, max_length=255)
+
+
 class OcupacionResponse(BaseModel):
     id: int
     espacio_id: int
+    vehiculo_id: Optional[int] = None
     patente: str
     inicio: datetime
     duracion_minutos: int
     unidad_tiempo: Optional[str] = None
     fin_real: Optional[datetime]
+    estado: EstadoOcupacion
     activa: bool
     creado_en: datetime
     espacio: EspacioResponse
+    vehiculo: Optional[VehiculoResponse] = None
 
     @field_serializer("inicio", "fin_real", "creado_en")
     def serialize_datetime(self, value):
