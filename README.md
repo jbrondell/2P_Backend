@@ -24,6 +24,7 @@ app/
 └── routers/
     ├── calles.py
     ├── espacios.py
+    ├── vehiculos.py
     └── ocupaciones.py   # incluye también /disponibilidad
 ```
 
@@ -112,10 +113,16 @@ Los límites máximos por unidad se configuran en `.env` o en `app/config.py`:
 | PUT | `/espacios/{id}` | Actualizar espacio |
 | PATCH | `/espacios/{id}/desactivar` | Desactivar espacio |
 | DELETE | `/espacios/{id}` | Eliminar espacio |
+| GET | `/vehiculos/` | Listar vehículos (`?solo_activos=true`, `?patente=ABC123`) |
+| POST | `/vehiculos/` | Crear vehículo |
+| PUT | `/vehiculos/{id}` | Actualizar vehículo |
+| PATCH | `/vehiculos/{id}/desactivar` | Desactivar vehículo |
+| DELETE | `/vehiculos/{id}` | Eliminar vehículo |
 | GET | `/ocupaciones/` | Listar (`?solo_activas=true`, `?patente=ABC123`) |
 | POST | `/ocupaciones/` | Registrar ocupación |
 | GET | `/ocupaciones/{id}` | Obtener ocupación |
 | PATCH | `/ocupaciones/{id}/finalizar` | Finalizar ocupación |
+| PATCH | `/ocupaciones/{id}/cancelar` | Cancelar ocupación |
 | GET | `/disponibilidad/` | Espacios libres (`?desde=...&hasta=...&calle_id=`) |
 
 ### Ejemplo: registrar ocupación
@@ -140,9 +147,16 @@ Si se omite, el valor por defecto es `"minutos"`.
 
 - Número de espacio **único por calle**.
 - No se puede ocupar un espacio **inactivo**.
+- No se puede ocupar un espacio cuya calle esté **inactiva**.
+- No se puede registrar una ocupación para un vehículo **inactivo**.
 - La duración no puede superar el límite configurado para la unidad elegida.
 - No se permite **inicio en el pasado** (tolerancia de 1 minuto).
 - No se permiten **solapamientos** de ocupaciones activas en el mismo espacio.
+- No se permiten **solapamientos** de ocupaciones activas o programadas del mismo vehículo.
+- Las ocupaciones manejan estados `PROGRAMADA`, `ACTIVA`, `FINALIZADA` y `CANCELADA`.
+- Una ocupación cancelada no bloquea disponibilidad.
+- No se puede cancelar una ocupación finalizada ni finalizar una ocupación cancelada.
 - No se puede eliminar una calle con espacios, ni un espacio con ocupaciones activas.
+- No se puede eliminar un vehículo con historial de ocupaciones.
 - La finalización requiere que `fin_real > inicio`.
 - La consulta de disponibilidad requiere que `hasta > desde`.

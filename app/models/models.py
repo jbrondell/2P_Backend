@@ -32,19 +32,36 @@ class Espacio(Base):
     ocupaciones = relationship("Ocupacion", back_populates="espacio")
 
 
+class Vehiculo(Base):
+    __tablename__ = "vehiculos"
+
+    id = Column(Integer, primary_key=True, index=True)
+    patente = Column(String(20), nullable=False, unique=True, index=True)
+    marca = Column(String(50), nullable=True)
+    modelo = Column(String(50), nullable=True)
+    color = Column(String(30), nullable=True)
+    activo = Column(Boolean, default=True, nullable=False)
+    creado_en = Column(DateTime, default=datetime.now)
+
+    ocupaciones = relationship("Ocupacion", back_populates="vehiculo")
+
+
 class Ocupacion(Base):
     __tablename__ = "ocupaciones"
 
     id = Column(Integer, primary_key=True, index=True)
     espacio_id = Column(Integer, ForeignKey("espacios.id"), nullable=False)
+    vehiculo_id = Column(Integer, ForeignKey("vehiculos.id"), nullable=True)
     patente = Column(String(20), nullable=False)
     inicio = Column(DateTime, nullable=False)
     duracion_minutos = Column(Integer, nullable=False)  # duración prevista en minutos
     unidad_tiempo = Column(String(10), nullable=True)   # unidad original: minutos, horas, dias
     fin_real = Column(DateTime, nullable=True)          # cuando se registra la salida
+    estado = Column(String(20), default="ACTIVA", nullable=False)
     activa = Column(Boolean, default=True, nullable=False)
     creado_en = Column(DateTime, default=datetime.now)
 
     espacio = relationship("Espacio", back_populates="ocupaciones")
+    vehiculo = relationship("Vehiculo", back_populates="ocupaciones")
 
 

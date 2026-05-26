@@ -13,7 +13,12 @@ class EspacioService:
         self.calle_repo = CalleRepository(db)
 
     def listar(self, calle_id: int | None = None) -> list[Espacio]:
-        if calle_id:
+        if calle_id is not None:
+            if not self.calle_repo.get_by_id(calle_id):
+                raise HTTPException(
+                    status_code=status.HTTP_404_NOT_FOUND,
+                    detail=f"No existe la calle con id {calle_id}"
+                )
             return self.repo.get_by_calle(calle_id)
         return self.repo.get_all()
 
@@ -25,10 +30,16 @@ class EspacioService:
 
     def crear(self, data: EspacioCreate) -> Espacio:
         # Verificar que la calle existe
-        if not self.calle_repo.get_by_id(data.calle_id):
+        calle = self.calle_repo.get_by_id(data.calle_id)
+        if not calle:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail=f"No existe la calle con id {data.calle_id}"
+            )
+        if not calle.activo:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="No se puede crear un espacio en una calle desactivada"
             )
         # Verificar número único en la calle
         if self.repo.get_by_numero_y_calle(data.numero, data.calle_id):

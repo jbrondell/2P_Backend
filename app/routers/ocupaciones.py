@@ -5,7 +5,7 @@ from datetime import datetime
 from app.database import get_db
 from app.services.ocupacion_service import OcupacionService
 from app.schemas.schemas import (
-    OcupacionCreate, OcupacionFinalizarRequest,
+    OcupacionCancelarRequest, OcupacionCreate, OcupacionFinalizarRequest,
     OcupacionResponse, EspacioDisponibleResponse, DisponibilidadQuery
 )
 
@@ -38,6 +38,15 @@ def finalizar_ocupacion(
     db: Session = Depends(get_db)
 ):
     return OcupacionService(db).finalizar(ocupacion_id, body)
+
+
+@router.patch("/{ocupacion_id}/cancelar", response_model=OcupacionResponse)
+def cancelar_ocupacion(
+    ocupacion_id: int,
+    body: OcupacionCancelarRequest = OcupacionCancelarRequest(),
+    db: Session = Depends(get_db)
+):
+    return OcupacionService(db).cancelar(ocupacion_id, body)
 
 
 # ── Disponibilidad ─────────────────────────────────────────

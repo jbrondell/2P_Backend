@@ -1,379 +1,905 @@
 {
-    "info": {
-        "name": "Sistema de Estacionamiento Tarifado",
-        "description": "Colección completa de endpoints para la API de gestión de estacionamiento.",
-        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  "info": {
+    "_postman_id": "0db7b944-be7e-4f3d-ad8d-c5e33d515809",
+    "name": "Sistema de Estacionamiento Tarifado",
+    "description": "Colección completa de endpoints para la API de gestión de estacionamiento.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47485810",
+    "_collection_link": "https://go.postman.co/collection/47485810-0db7b944-be7e-4f3d-ad8d-c5e33d515809?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "00 - Defensa - crear datos y probar reglas",
+      "item": [
+        {
+          "name": "01 - Crear calle Av San Martin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Av San Martin\",\n  \"descripcion\": \"Zona centro - datos defensa\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/calles/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "calles",
+                ""
+              ]
+            },
+            "description": "Crea una calle base para los espacios."
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Crear calle Palma",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Palma\",\n  \"descripcion\": \"Calle secundaria - datos defensa\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/calles/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "calles",
+                ""
+              ]
+            },
+            "description": "Crea otra calle para demostrar que el número de espacio puede repetirse en distintas calles."
+          },
+          "response": []
+        },
+        {
+          "name": "03 - Crear espacio 1 en Av San Martin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": 1,\n  \"calle_id\": 1,\n  \"descripcion\": \"Frente al banco\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/espacios/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "espacios",
+                ""
+              ]
+            },
+            "description": "Crea el espacio principal para ocupaciones."
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Crear espacio 2 en Av San Martin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": 2,\n  \"calle_id\": 1,\n  \"descripcion\": \"Frente a farmacia\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/espacios/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "espacios",
+                ""
+              ]
+            },
+            "description": "Crea un segundo espacio disponible."
+          },
+          "response": []
+        },
+        {
+          "name": "05 - Crear espacio 1 en Palma",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": 1,\n  \"calle_id\": 2,\n  \"descripcion\": \"Mismo número, otra calle\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/espacios/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "espacios",
+                ""
+              ]
+            },
+            "description": "Demuestra que el número 1 puede existir en otra calle."
+          },
+          "response": []
+        },
+        {
+          "name": "06 - Crear vehiculo ABC123",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patente\": \"ABC123\",\n  \"marca\": \"Toyota\",\n  \"modelo\": \"Corolla\",\n  \"color\": \"Gris\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/vehiculos/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehiculos",
+                ""
+              ]
+            },
+            "description": "Crea un vehículo explícitamente."
+          },
+          "response": []
+        },
+        {
+          "name": "07 - Crear vehiculo XYZ789",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patente\": \"XYZ789\",\n  \"marca\": \"Hyundai\",\n  \"modelo\": \"HB20\",\n  \"color\": \"Blanco\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/vehiculos/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehiculos",
+                ""
+              ]
+            },
+            "description": "Crea un segundo vehículo."
+          },
+          "response": []
+        },
+        {
+          "name": "08 - Listar vehiculos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vehiculos/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehiculos",
+                ""
+              ]
+            },
+            "description": "Verifica vehículos creados."
+          },
+          "response": []
+        }
+      ],
+      "description": "Flujo ordenado para precargar datos y demostrar las reglas principales sin perder tiempo en la defensa. Ejecutar en orden."
     },
-    "variable": [
+    {
+      "name": "Health",
+      "item": [
         {
-            "key": "base_url",
-            "value": "http://localhost:8000",
-            "type": "string"
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                ""
+              ]
+            },
+            "description": "Verifica que la API esté funcionando."
+          },
+          "response": []
         }
-    ],
-    "item": [
+      ]
+    },
+    {
+      "name": "Calles",
+      "item": [
         {
-            "name": "Health",
-            "item": [
-                {
-                    "name": "Health Check",
-                    "request": {
-                        "method": "GET",
-                        "url": "{{base_url}}/",
-                        "description": "Verifica que la API esté funcionando."
-                    }
-                }
-            ]
+          "name": "Listar calles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/calles/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "calles",
+                ""
+              ]
+            },
+            "description": "Devuelve el listado de todas las calles."
+          },
+          "response": []
         },
         {
-            "name": "Calles",
-            "item": [
-                {
-                    "name": "Listar calles",
-                    "request": {
-                        "method": "GET",
-                        "url": "{{base_url}}/calles/",
-                        "description": "Devuelve el listado de todas las calles."
-                    }
-                },
-                {
-                    "name": "Obtener calle",
-                    "request": {
-                        "method": "GET",
-                        "url": "{{base_url}}/calles/1",
-                        "description": "Devuelve el detalle de una calle por ID."
-                    }
-                },
-                {
-                    "name": "Crear calle",
-                    "request": {
-                        "method": "POST",
-                        "url": "{{base_url}}/calles/",
-                        "header": [
-                            {
-                                "key": "Content-Type",
-                                "value": "application/json"
-                            }
-                        ],
-                        "body": {
-                            "mode": "raw",
-                            "raw": "{\n  \"nombre\": \"Av. San Martín\",\n  \"descripcion\": \"Avenida principal\"\n}"
-                        },
-                        "description": "Crea una nueva calle."
-                    }
-                },
-                {
-                    "name": "Actualizar calle",
-                    "request": {
-                        "method": "PUT",
-                        "url": "{{base_url}}/calles/1",
-                        "header": [
-                            {
-                                "key": "Content-Type",
-                                "value": "application/json"
-                            }
-                        ],
-                        "body": {
-                            "mode": "raw",
-                            "raw": "{\n  \"nombre\": \"Av. San Martín\",\n  \"descripcion\": \"Descripción actualizada\",\n  \"activo\": true\n}"
-                        },
-                        "description": "Actualiza los datos de una calle."
-                    }
-                },
-                {
-                    "name": "Desactivar calle",
-                    "request": {
-                        "method": "PATCH",
-                        "url": "{{base_url}}/calles/1/desactivar",
-                        "description": "Desactiva una calle por ID."
-                    }
-                },
-                {
-                    "name": "Eliminar calle",
-                    "request": {
-                        "method": "DELETE",
-                        "url": "{{base_url}}/calles/1",
-                        "description": "Elimina una calle por ID."
-                    }
-                }
-            ]
+          "name": "Obtener calle",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/calles/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "calles",
+                "1"
+              ]
+            },
+            "description": "Devuelve el detalle de una calle por ID."
+          },
+          "response": []
         },
         {
-            "name": "Espacios",
-            "item": [
-                {
-                    "name": "Listar espacios",
-                    "request": {
-                        "method": "GET",
-                        "url": {
-                            "raw": "{{base_url}}/espacios/",
-                            "host": [
-                                "{{base_url}}"
-                            ],
-                            "path": [
-                                "espacios",
-                                ""
-                            ],
-                            "query": [
-                                {
-                                    "key": "calle_id",
-                                    "value": "1",
-                                    "description": "Filtrar por calle (opcional)",
-                                    "disabled": true
-                                }
-                            ]
-                        },
-                        "description": "Devuelve todos los espacios. Opcional: filtrar por calle_id."
-                    }
-                },
-                {
-                    "name": "Obtener espacio",
-                    "request": {
-                        "method": "GET",
-                        "url": "{{base_url}}/espacios/1",
-                        "description": "Devuelve el detalle de un espacio por ID."
-                    }
-                },
-                {
-                    "name": "Crear espacio",
-                    "request": {
-                        "method": "POST",
-                        "url": "{{base_url}}/espacios/",
-                        "header": [
-                            {
-                                "key": "Content-Type",
-                                "value": "application/json"
-                            }
-                        ],
-                        "body": {
-                            "mode": "raw",
-                            "raw": "{\n  \"numero\": 5,\n  \"calle_id\": 1,\n  \"descripcion\": \"Espacio frente al banco\"\n}"
-                        },
-                        "description": "Crea un nuevo espacio de estacionamiento."
-                    }
-                },
-                {
-                    "name": "Actualizar espacio",
-                    "request": {
-                        "method": "PUT",
-                        "url": "{{base_url}}/espacios/1",
-                        "header": [
-                            {
-                                "key": "Content-Type",
-                                "value": "application/json"
-                            }
-                        ],
-                        "body": {
-                            "mode": "raw",
-                            "raw": "{\n  \"numero\": 5,\n  \"activo\": true,\n  \"descripcion\": \"Descripción actualizada\"\n}"
-                        },
-                        "description": "Actualiza los datos de un espacio."
-                    }
-                },
-                {
-                    "name": "Desactivar espacio",
-                    "request": {
-                        "method": "PATCH",
-                        "url": "{{base_url}}/espacios/1/desactivar",
-                        "description": "Desactiva un espacio por ID."
-                    }
-                },
-                {
-                    "name": "Eliminar espacio",
-                    "request": {
-                        "method": "DELETE",
-                        "url": "{{base_url}}/espacios/1",
-                        "description": "Elimina un espacio por ID."
-                    }
-                }
-            ]
+          "name": "Crear calle",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Av. San Martín\",\n  \"descripcion\": \"Avenida principal\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/calles/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "calles",
+                ""
+              ]
+            },
+            "description": "Crea una nueva calle."
+          },
+          "response": []
         },
         {
-            "name": "Ocupaciones",
-            "item": [
-                {
-                    "name": "finalizar_ocupacion_hora_actual",
-                    "request": {
-                        "method": "PATCH",
-                        "url": "{{base_url}}/ocupaciones/1/finalizar",
-                        "description": "Finaliza una ocupación usando la hora actual del servidor."
-                    }
-                },
-                {
-                    "name": "finalizar_ocupacion_hora_exacta",
-                    "request": {
-                        "method": "PATCH",
-                        "url": "{{base_url}}/ocupaciones/1/finalizar",
-                        "header": [
-                            {
-                                "key": "Content-Type",
-                                "value": "application/json"
-                            }
-                        ],
-                        "body": {
-                            "mode": "raw",
-                            "raw": "{\n  \"fin_real\": \"2026-05-25T18:30:00\"\n}"
-                        },
-                        "description": "Finaliza una ocupación proporcionando una hora exacta manual."
-                    }
-                },
-                {
-                    "name": "obtener_ocupacion",
-                    "request": {
-                        "method": "GET",
-                        "url": "{{base_url}}/ocupaciones/1",
-                        "description": "Obtiene el detalle de una ocupación por ID."
-                    }
-                },
-                {
-                    "name": "buscar_por_patente",
-                    "request": {
-                        "method": "GET",
-                        "url": {
-                            "raw": "{{base_url}}/ocupaciones/?patente=ABC123",
-                            "host": [
-                                "{{base_url}}"
-                            ],
-                            "path": [
-                                "ocupaciones",
-                                ""
-                            ],
-                            "query": [
-                                {
-                                    "key": "patente",
-                                    "value": "ABC123"
-                                }
-                            ]
-                        },
-                        "description": "Busca ocupaciones por la patente del vehículo."
-                    }
-                },
-                {
-                    "name": "ocupaciones_activas",
-                    "request": {
-                        "method": "GET",
-                        "url": {
-                            "raw": "{{base_url}}/ocupaciones/?solo_activas=true",
-                            "host": [
-                                "{{base_url}}"
-                            ],
-                            "path": [
-                                "ocupaciones",
-                                ""
-                            ],
-                            "query": [
-                                {
-                                    "key": "solo_activas",
-                                    "value": "true"
-                                }
-                            ]
-                        },
-                        "description": "Lista únicamente las ocupaciones que están actualmente activas."
-                    }
-                },
-                {
-                    "name": "listar_ocupaciones",
-                    "request": {
-                        "method": "GET",
-                        "url": "{{base_url}}/ocupaciones/",
-                        "description": "Lista el historial completo de todas las ocupaciones registradas."
-                    }
-                },
-                {
-                    "name": "Registrar ocupación - minutos",
-                    "request": {
-                        "method": "POST",
-                        "url": "{{base_url}}/ocupaciones/",
-                        "header": [
-                            {
-                                "key": "Content-Type",
-                                "value": "application/json"
-                            }
-                        ],
-                        "body": {
-                            "mode": "raw",
-                            "raw": "{\n  \"espacio_id\": 1,\n  \"patente\": \"ABC123\",\n  \"inicio\": \"2026-05-25T17:00:00\",\n  \"duracion\": 30,\n  \"unidad_tiempo\": \"minutos\"\n}"
-                        },
-                        "description": "Registra una ocupación con duración en minutos (máx: 60)."
-                    }
-                },
-                {
-                    "name": "Registrar ocupación - horas",
-                    "request": {
-                        "method": "POST",
-                        "url": "{{base_url}}/ocupaciones/",
-                        "header": [
-                            {
-                                "key": "Content-Type",
-                                "value": "application/json"
-                            }
-                        ],
-                        "body": {
-                            "mode": "raw",
-                            "raw": "{\n  \"espacio_id\": 1,\n  \"patente\": \"XYZ789\",\n  \"inicio\": \"2026-05-25T17:00:00\",\n  \"duracion\": 3,\n  \"unidad_tiempo\": \"horas\"\n}"
-                        },
-                        "description": "Registra una ocupación con duración en horas (máx: 24)."
-                    }
-                },
-                {
-                    "name": "Registrar ocupación - días",
-                    "request": {
-                        "method": "POST",
-                        "url": "{{base_url}}/ocupaciones/",
-                        "header": [
-                            {
-                                "key": "Content-Type",
-                                "value": "application/json"
-                            }
-                        ],
-                        "body": {
-                            "mode": "raw",
-                            "raw": "{\n  \"espacio_id\": 1,\n  \"patente\": \"DEF456\",\n  \"inicio\": \"2026-05-25T17:00:00\",\n  \"duracion\": 7,\n  \"unidad_tiempo\": \"dias\"\n}"
-                        },
-                        "description": "Registra una ocupación con duración en días (máx: 30)."
-                    }
-                }
-            ]
+          "name": "Actualizar calle",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Av. San Martín\",\n  \"descripcion\": \"Descripción actualizada\",\n  \"activo\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/calles/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "calles",
+                "1"
+              ]
+            },
+            "description": "Actualiza los datos de una calle."
+          },
+          "response": []
         },
         {
-            "name": "Disponibilidad",
-            "item": [
+          "name": "Desactivar calle",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/calles/1/desactivar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "calles",
+                "1",
+                "desactivar"
+              ]
+            },
+            "description": "Desactiva una calle por ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar calle",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/calles/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "calles",
+                "1"
+              ]
+            },
+            "description": "Elimina una calle por ID."
+          },
+          "response": []
+        },
+        {
+          "name": "09 - Consultar disponibilidad por calle",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/disponibilidad?desde={{disp_desde}}&hasta={{disp_hasta}}&calle_id=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "disponibilidad"
+              ],
+              "query": [
                 {
-                    "name": "Espacios disponibles",
-                    "request": {
-                        "method": "GET",
-                        "url": {
-                            "raw": "{{base_url}}/disponibilidad/?desde=2026-05-25T17:00:00&hasta=2026-05-25T19:00:00",
-                            "host": [
-                                "{{base_url}}"
-                            ],
-                            "path": [
-                                "disponibilidad",
-                                ""
-                            ],
-                            "query": [
-                                {
-                                    "key": "desde",
-                                    "value": "2026-05-25T17:00:00",
-                                    "description": "Inicio del rango (ISO 8601)"
-                                },
-                                {
-                                    "key": "hasta",
-                                    "value": "2026-05-25T19:00:00",
-                                    "description": "Fin del rango (ISO 8601)"
-                                },
-                                {
-                                    "key": "calle_id",
-                                    "value": "1",
-                                    "description": "Filtrar por calle (opcional)",
-                                    "disabled": true
-                                }
-                            ]
-                        },
-                        "description": "Devuelve los espacios disponibles en un rango de fechas/horario."
-                    }
+                  "key": "desde",
+                  "value": "{{disp_desde}}"
+                },
+                {
+                  "key": "hasta",
+                  "value": "{{disp_hasta}}"
+                },
+                {
+                  "key": "calle_id",
+                  "value": "1"
                 }
-            ]
+              ]
+            },
+            "description": "Misma consulta filtrada por calle."
+          },
+          "response": []
         }
-    ]
+      ]
+    },
+    {
+      "name": "Espacios",
+      "item": [
+        {
+          "name": "Listar espacios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/espacios/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "espacios",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "calle_id",
+                  "value": "1",
+                  "description": "Filtrar por calle (opcional)",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Devuelve todos los espacios. Opcional: filtrar por calle_id."
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener espacio",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/espacios/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "espacios",
+                "1"
+              ]
+            },
+            "description": "Devuelve el detalle de un espacio por ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Crear espacio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": 5,\n  \"calle_id\": 1,\n  \"descripcion\": \"Espacio frente al banco\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/espacios/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "espacios",
+                ""
+              ]
+            },
+            "description": "Crea un nuevo espacio de estacionamiento."
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar espacio",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": 5,\n  \"activo\": true,\n  \"descripcion\": \"Descripción actualizada\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/espacios/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "espacios",
+                "1"
+              ]
+            },
+            "description": "Actualiza los datos de un espacio."
+          },
+          "response": []
+        },
+        {
+          "name": "Desactivar espacio",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/espacios/1/desactivar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "espacios",
+                "1",
+                "desactivar"
+              ]
+            },
+            "description": "Desactiva un espacio por ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar espacio",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/espacios/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "espacios",
+                "1"
+              ]
+            },
+            "description": "Elimina un espacio por ID."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Ocupaciones",
+      "item": [
+        {
+          "name": "finalizar_ocupacion_hora_actual",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/1/finalizar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                "1",
+                "finalizar"
+              ]
+            },
+            "description": "Finaliza una ocupación usando la hora actual del servidor."
+          },
+          "response": []
+        },
+        {
+          "name": "finalizar_ocupacion_hora_exacta",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fin_real\": \"2026-05-25T18:30:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/1/finalizar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                "1",
+                "finalizar"
+              ]
+            },
+            "description": "Finaliza una ocupación proporcionando una hora exacta manual."
+          },
+          "response": []
+        },
+        {
+          "name": "cancelar_ocupacion",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"Cancelación solicitada durante la defensa\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/2/cancelar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                "2",
+                "cancelar"
+              ]
+            },
+            "description": "Cancela una ocupación activa o programada. Debe devolver estado CANCELADA y activa=false."
+          },
+          "response": []
+        },
+        {
+          "name": "probar_rechazo_cancelar_dos_veces",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"Segundo intento\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/2/cancelar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                "2",
+                "cancelar"
+              ]
+            },
+            "description": "Debe devolver 409 porque la ocupación ya fue cancelada."
+          },
+          "response": []
+        },
+        {
+          "name": "obtener_ocupacion",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                "1"
+              ]
+            },
+            "description": "Obtiene el detalle de una ocupación por ID."
+          },
+          "response": []
+        },
+        {
+          "name": "ocupaciones_activas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/?solo_activas=true",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "solo_activas",
+                  "value": "true"
+                }
+              ]
+            },
+            "description": "Lista únicamente las ocupaciones que están actualmente activas."
+          },
+          "response": []
+        },
+        {
+          "name": "listar_ocupaciones",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                ""
+              ]
+            },
+            "description": "Lista el historial completo de todas las ocupaciones registradas."
+          },
+          "response": []
+        },
+        {
+          "name": "Registrar ocupación - minutos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"espacio_id\": 1,\n  \"patente\": \"ABC123\",\n  \"inicio\": \"2026-05-25T17:00:00\",\n  \"duracion\": 30,\n  \"unidad_tiempo\": \"minutos\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                ""
+              ]
+            },
+            "description": "Registra una ocupación con duración en minutos (máx: 60)."
+          },
+          "response": []
+        },
+        {
+          "name": "Registrar ocupación - horas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"espacio_id\": 1,\n  \"patente\": \"XYZ789\",\n  \"inicio\": \"2026-05-25T17:00:00\",\n  \"duracion\": 3,\n  \"unidad_tiempo\": \"horas\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                ""
+              ]
+            },
+            "description": "Registra una ocupación con duración en horas (máx: 24)."
+          },
+          "response": []
+        },
+        {
+          "name": "Registrar ocupación - días",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"espacio_id\": 1,\n  \"patente\": \"DEF456\",\n  \"inicio\": \"2026-05-25T17:00:00\",\n  \"duracion\": 7,\n  \"unidad_tiempo\": \"dias\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                ""
+              ]
+            },
+            "description": "Registra una ocupación con duración en días (máx: 30)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Disponibilidad",
+      "item": [
+        {
+          "name": "Espacios disponibles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/disponibilidad/?desde=2026-05-25T17:00:00&hasta=2026-05-25T19:00:00",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "disponibilidad",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "2026-05-25T17:00:00",
+                  "description": "Inicio del rango (ISO 8601)"
+                },
+                {
+                  "key": "hasta",
+                  "value": "2026-05-25T19:00:00",
+                  "description": "Fin del rango (ISO 8601)"
+                },
+                {
+                  "key": "calle_id",
+                  "value": "1",
+                  "description": "Filtrar por calle (opcional)",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Devuelve los espacios disponibles en un rango de fechas/horario."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "inicio_base",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "inicio_solapa",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "inicio_posterior",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "disp_desde",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "disp_hasta",
+      "value": "",
+      "type": "string"
+    }
+  ]
 }

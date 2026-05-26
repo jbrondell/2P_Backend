@@ -35,6 +35,24 @@ class OcupacionRepository:
             .all()
         )
 
+    def activar_programadas_vencidas(self, ahora: datetime) -> None:
+        ocupaciones = (
+            self.db.query(Ocupacion)
+            .filter(
+                Ocupacion.estado == "PROGRAMADA",
+                Ocupacion.activa == True,
+                Ocupacion.inicio <= ahora,
+            )
+            .all()
+        )
+
+        if not ocupaciones:
+            return
+
+        for ocupacion in ocupaciones:
+            ocupacion.estado = "ACTIVA"
+        self.db.commit()
+
     from sqlalchemy import and_, or_, func
 
     def hay_solapamiento(self, espacio_id: int, inicio: datetime, fin: datetime, excluir_id: Optional[int] = None) -> bool:
@@ -49,6 +67,23 @@ class OcupacionRepository:
                 and_(Ocupacion.inicio <= inicio, inicio < fin_ocupacion),
                 and_(inicio <= Ocupacion.inicio, Ocupacion.inicio < fin),
             )
+        )
+
+        if excluir_id:
+            query = query.filter(Ocupacion.id != excluir_id)
+
+        return query.first() is not None
+
+    def hay_solapamiento_por_vehiculo(self, vehiculo_id: int, inicio: datetime, fin: datetime, excluir_id: Optional[int] = None) -> bool:
+        fin_ocupacion = Ocupacion.inicio + func.make_interval(
+            0, 0, 0, 0, 0, Ocupacion.duracion_minutos
+        )
+
+        query = self.db.query(Ocupacion).filter(
+            Ocupacion.vehiculo_id == vehiculo_id,
+            Ocupacion.activa == True,
+            Ocupacion.inicio < fin,
+            fin_ocupacion > inicio,
         )
 
         if excluir_id:
@@ -93,9 +128,15 @@ class OcupacionRepository:
 
     def finalizar(self, ocupacion: Ocupacion, fin_real: Optional[datetime] = None) -> Ocupacion:
         ocupacion.fin_real = fin_real or datetime.now()
+        ocupacion.estado = "FINALIZADA"
         ocupacion.activa = False
         self.db.commit()
         self.db.refresh(ocupacion)
         return ocupacion
 
-
+    def cancelar(self, ocupacion: Ocupacion) -> Ocupacion:
+        ocupacion.estado = "CANCELADA"
+        ocupacion.activa = False
+        self.db.commit()
+        self.db.refresh(ocupacion)
+        return ocupacion
