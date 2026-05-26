@@ -12,22 +12,22 @@ from app.schemas.schemas import (
     OcupacionFinalizarRequest,
     DisponibilidadQuery,
     UnidadTiempo,
+    TipoVehiculo,
 )
 from app.models.models import Ocupacion, Espacio
 from app.config import settings
+from app.services.tarifa_service import calcular_costo
 
 
-# Factores de conversión a minutos
-CONVERSION_A_MINUTOS = {
-    UnidadTiempo.minutos: 1,
-    UnidadTiempo.horas: 60,
-    UnidadTiempo.dias: 1440,
+# Factores de conversión a horas
+CONVERSION_A_HORAS = {
+    UnidadTiempo.horas: 1,
+    UnidadTiempo.dias: 24,
 }
 
 # Límites máximos por unidad (leídos desde config)
 def _get_limite(unidad: UnidadTiempo) -> int:
     limites = {
-        UnidadTiempo.minutos: settings.MAX_DURACION_MINUTOS,
         UnidadTiempo.horas: settings.MAX_DURACION_HORAS,
         UnidadTiempo.dias: settings.MAX_DURACION_DIAS,
     }
@@ -76,7 +76,7 @@ class OcupacionService:
                 detail="La calle del espacio está desactivada y no permite nuevas ocupaciones"
             )
 
-        vehiculo = self.vehiculo_service.obtener_o_crear_por_patente(data.patente)
+        vehiculo = self.vehiculo_service.obtener_por_patente(data.patente)
         if not vehiculo.activo:
             raise HTTPException(
                 status_code=409,
@@ -92,9 +92,9 @@ class OcupacionService:
                 detail=f"La duración máxima en {unidad.value} es {limite} {unidad.value}"
             )
 
-        # Convertir duración a minutos para uso interno
-        factor = CONVERSION_A_MINUTOS[unidad]
-        duracion_minutos = data.duracion * factor
+        # Convertir duración a horas para uso interno
+        factor = CONVERSION_A_HORAS[unidad]
+        duracion_horas = data.duracion * factor
 
         # Hora local normal
         ahora = datetime.now()
@@ -106,7 +106,7 @@ class OcupacionService:
                 detail="La fecha de inicio no puede ser en el pasado"
             )
 
-        fin_previsto = inicio + timedelta(minutes=duracion_minutos)
+        fin_previsto = inicio + timedelta(hours=duracion_horas)
 
         if self.repo.hay_solapamiento(data.espacio_id, inicio, fin_previsto):
             raise HTTPException(
@@ -124,13 +124,15 @@ class OcupacionService:
         data_dict = data.model_dump()
         data_dict["vehiculo_id"] = vehiculo.id
         data_dict["patente"] = vehiculo.patente
-        data_dict["duracion_minutos"] = duracion_minutos
+        data_dict["duracion_horas"] = duracion_horas
         data_dict["unidad_tiempo"] = unidad.value
         data_dict["estado"] = (
             EstadoOcupacion.programada.value
             if inicio > ahora
             else EstadoOcupacion.activa.value
         )
+        data_dict["tipo_vehiculo"] = data.tipo_vehiculo.value
+        data_dict["costo_previsto"] = calcular_costo(data.tipo_vehiculo.value, duracion_horas * 60)
 
         return self.repo.create_from_dict(data_dict)
 
@@ -160,7 +162,12 @@ class OcupacionService:
                 detail="La fecha de fin debe ser posterior al inicio"
             )
 
-        return self.repo.finalizar(ocupacion, fin)
+        duracion_real_min = int((fin - ocupacion.inicio).total_seconds() / 60)
+        costo_calculado = calcular_costo(
+            ocupacion.tipo_vehiculo or "AUTO", duracion_real_min
+        )
+
+        return self.repo.finalizar(ocupacion, fin, costo_calculado)
 
     def cancelar(self, ocupacion_id: int, body: OcupacionCancelarRequest) -> Ocupacion:
         ocupacion = self.obtener(ocupacion_id)

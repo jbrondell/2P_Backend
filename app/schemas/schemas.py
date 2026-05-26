@@ -5,9 +5,14 @@ from enum import Enum
 
 
 class UnidadTiempo(str, Enum):
-    minutos = "minutos"
     horas = "horas"
-    dias = "dias"
+    dias  = "dias"
+
+
+class TipoVehiculo(str, Enum):
+    auto          = "AUTO"
+    moto          = "MOTO"
+    bici_delivery = "BICI_DELIVERY"
 
 
 class EstadoOcupacion(str, Enum):
@@ -118,7 +123,8 @@ class OcupacionCreate(BaseModel):
     patente: str = Field(..., min_length=1, max_length=20)
     inicio: datetime
     duracion: int = Field(..., gt=0, description="Valor de la duración (entero positivo)")
-    unidad_tiempo: UnidadTiempo = Field(default=UnidadTiempo.minutos, description="Unidad de tiempo: minutos, horas o dias")
+    unidad_tiempo: UnidadTiempo = Field(default=UnidadTiempo.horas, description="Unidad de tiempo: horas o dias")
+    tipo_vehiculo: TipoVehiculo = Field(..., description="Tipo de vehículo: AUTO, MOTO o BICI_DELIVERY")
 
     @field_validator("patente")
     @classmethod
@@ -140,7 +146,7 @@ class OcupacionResponse(BaseModel):
     vehiculo_id: Optional[int] = None
     patente: str
     inicio: datetime
-    duracion_minutos: int
+    duracion_horas: int
     unidad_tiempo: Optional[str] = None
     fin_real: Optional[datetime]
     estado: EstadoOcupacion
@@ -148,6 +154,9 @@ class OcupacionResponse(BaseModel):
     creado_en: datetime
     espacio: EspacioResponse
     vehiculo: Optional[VehiculoResponse] = None
+    tipo_vehiculo: Optional[str] = None
+    costo_previsto: Optional[int] = None
+    costo_calculado: Optional[int] = None
 
     @field_serializer("inicio", "fin_real", "creado_en")
     def serialize_datetime(self, value):
