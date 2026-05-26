@@ -54,12 +54,15 @@ class Ocupacion(Base):
     vehiculo_id = Column(Integer, ForeignKey("vehiculos.id"), nullable=True)
     patente = Column(String(20), nullable=False)
     inicio = Column(DateTime, nullable=False)
-    duracion_minutos = Column(Integer, nullable=False)  # duración prevista en minutos
-    unidad_tiempo = Column(String(10), nullable=True)   # unidad original: minutos, horas, dias
+    duracion_horas = Column(Integer, nullable=False)  # duración prevista en horas
+    unidad_tiempo = Column(String(10), nullable=True)   # unidad original: horas, dias
     fin_real = Column(DateTime, nullable=True)          # cuando se registra la salida
     estado = Column(String(20), default="ACTIVA", nullable=False)
     activa = Column(Boolean, default=True, nullable=False)
     creado_en = Column(DateTime, default=datetime.now)
+    tipo_vehiculo = Column(String(20), nullable=True)   # AUTO, MOTO, BICI_DELIVERY
+    costo_previsto = Column(Integer, nullable=True)     # estimado al crear (en Gs.)
+    costo_calculado = Column(Integer, nullable=True)    # real al finalizar (en Gs.)
 
     espacio = relationship("Espacio", back_populates="ocupaciones")
     vehiculo = relationship("Vehiculo", back_populates="ocupaciones")

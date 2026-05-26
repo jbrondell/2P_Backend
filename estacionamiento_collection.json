@@ -124,6 +124,34 @@
           "response": []
         },
         {
+          "name": "04.1 - Crear espacio 3 en Av San Martin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": 3,\n  \"calle_id\": 1,\n  \"descripcion\": \"Frente a tienda de ropa\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/espacios/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "espacios",
+                ""
+              ]
+            },
+            "description": "Crea un tercer espacio disponible."
+          },
+          "response": []
+        },
+        {
           "name": "05 - Crear espacio 1 en Palma",
           "request": {
             "method": "POST",
@@ -204,6 +232,146 @@
               ]
             },
             "description": "Crea un segundo vehículo."
+          },
+          "response": []
+        },
+        {
+          "name": "07.1 - Crear vehiculo TAR001 (AUTO)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patente\": \"TAR001\",\n  \"marca\": \"Ford\",\n  \"modelo\": \"Fiesta\",\n  \"color\": \"Azul\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/vehiculos/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehiculos",
+                ""
+              ]
+            },
+            "description": "Prerrequisito para test de tarifado."
+          },
+          "response": []
+        },
+        {
+          "name": "07.2 - Crear vehiculo TAR002 (AUTO)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patente\": \"TAR002\",\n  \"marca\": \"Chevrolet\",\n  \"modelo\": \"Onix\",\n  \"color\": \"Negro\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/vehiculos/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehiculos",
+                ""
+              ]
+            },
+            "description": "Prerrequisito para test de tarifado."
+          },
+          "response": []
+        },
+        {
+          "name": "07.3 - Crear vehiculo TAR003 (MOTO)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patente\": \"TAR003\",\n  \"marca\": \"Honda\",\n  \"modelo\": \"CB125\",\n  \"color\": \"Rojo\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/vehiculos/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehiculos",
+                ""
+              ]
+            },
+            "description": "Prerrequisito para test de tarifado."
+          },
+          "response": []
+        },
+        {
+          "name": "07.4 - Crear vehiculo TAR004 (BICI)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patente\": \"TAR004\",\n  \"marca\": \"Specialized\",\n  \"modelo\": \"Delivery\",\n  \"color\": \"Verde\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/vehiculos/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehiculos",
+                ""
+              ]
+            },
+            "description": "Prerrequisito para test de tarifado."
+          },
+          "response": []
+        },
+        {
+          "name": "07.5 - Crear vehiculo TAR005 (AUTO)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patente\": \"TAR005\",\n  \"marca\": \"Kia\",\n  \"modelo\": \"Rio\",\n  \"color\": \"Gris\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/vehiculos/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehiculos",
+                ""
+              ]
+            },
+            "description": "Prerrequisito para test de tarifado."
           },
           "response": []
         },
@@ -572,6 +740,34 @@
       "name": "Ocupaciones",
       "item": [
         {
+          "name": "ERROR - Registrar patente inexistente (404)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"espacio_id\": 1,\n  \"patente\": \"NOEXISTE\",\n  \"inicio\": \"2026-05-26T12:00:00\",\n  \"duracion\": 1,\n  \"unidad_tiempo\": \"horas\",\n  \"tipo_vehiculo\": \"AUTO\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                ""
+              ]
+            },
+            "description": "Debe devolver 404 porque ya no se crean vehículos automáticamente."
+          },
+          "response": []
+        },
+        {
           "name": "finalizar_ocupacion_hora_actual",
           "request": {
             "method": "PATCH",
@@ -742,7 +938,7 @@
           "response": []
         },
         {
-          "name": "Registrar ocupación - minutos",
+          "name": "Registrar ocupación - AUTO 3 horas",
           "request": {
             "method": "POST",
             "header": [
@@ -753,7 +949,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"espacio_id\": 1,\n  \"patente\": \"ABC123\",\n  \"inicio\": \"2026-05-25T17:00:00\",\n  \"duracion\": 30,\n  \"unidad_tiempo\": \"minutos\"\n}"
+              "raw": "{\n  \"espacio_id\": 1,\n  \"patente\": \"ABC123\",\n  \"inicio\": \"2026-05-26T10:00:00\",\n  \"duracion\": 3,\n  \"unidad_tiempo\": \"horas\",\n  \"tipo_vehiculo\": \"AUTO\"\n}"
             },
             "url": {
               "raw": "{{base_url}}/ocupaciones/",
@@ -765,12 +961,96 @@
                 ""
               ]
             },
-            "description": "Registra una ocupación con duración en minutos (máx: 60)."
+            "description": "AUTO, 3 horas → costo_previsto = 9.000 Gs (3h × 3.000)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.id) {",
+                  "    pm.collectionVariables.set(\"ocupacion_id\", jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Registrar ocupación - MOTO 2 horas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"espacio_id\": 2,\n  \"patente\": \"XYZ789\",\n  \"inicio\": \"2026-05-26T10:00:00\",\n  \"duracion\": 2,\n  \"unidad_tiempo\": \"horas\",\n  \"tipo_vehiculo\": \"MOTO\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                ""
+              ]
+            },
+            "description": "MOTO, 2 horas → costo_previsto = 2.000 Gs (2h × 1.000)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.id) {",
+                  "    pm.collectionVariables.set(\"ocupacion_id\", jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Registrar ocupación - BICI_DELIVERY (exonerado)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"espacio_id\": 3,\n  \"patente\": \"BIC001\",\n  \"inicio\": \"2026-05-26T10:00:00\",\n  \"duracion\": 4,\n  \"unidad_tiempo\": \"horas\",\n  \"tipo_vehiculo\": \"BICI_DELIVERY\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                ""
+              ]
+            },
+            "description": "BICI_DELIVERY → costo_previsto = 0 Gs (exonerado)."
           },
           "response": []
         },
         {
-          "name": "Registrar ocupación - horas",
+          "name": "Registrar ocupación - AUTO 7 días",
           "request": {
             "method": "POST",
             "header": [
@@ -781,7 +1061,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"espacio_id\": 1,\n  \"patente\": \"XYZ789\",\n  \"inicio\": \"2026-05-25T17:00:00\",\n  \"duracion\": 3,\n  \"unidad_tiempo\": \"horas\"\n}"
+              "raw": "{\n  \"espacio_id\": 1,\n  \"patente\": \"DEF456\",\n  \"inicio\": \"2026-05-26T10:00:00\",\n  \"duracion\": 7,\n  \"unidad_tiempo\": \"dias\",\n  \"tipo_vehiculo\": \"AUTO\"\n}"
             },
             "url": {
               "raw": "{{base_url}}/ocupaciones/",
@@ -793,12 +1073,46 @@
                 ""
               ]
             },
-            "description": "Registra una ocupación con duración en horas (máx: 24)."
+            "description": "AUTO, 7 días (168h) → costo_previsto = 504.000 Gs (168h × 3.000)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tarifado",
+      "description": "Casos de prueba específicos para validar el cálculo del tarifado en ocupaciones.",
+      "item": [
+        {
+          "name": "TAR-01 AUTO 1h → 3.000 Gs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"espacio_id\": 1,\n  \"patente\": \"TAR001\",\n  \"inicio\": \"2026-05-26T08:00:00\",\n  \"duracion\": 1,\n  \"unidad_tiempo\": \"horas\",\n  \"tipo_vehiculo\": \"AUTO\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                ""
+              ]
+            },
+            "description": "AUTO 1h → costo_previsto = 3.000 Gs."
           },
           "response": []
         },
         {
-          "name": "Registrar ocupación - días",
+          "name": "TAR-02 AUTO 3h → 9.000 Gs",
           "request": {
             "method": "POST",
             "header": [
@@ -809,7 +1123,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"espacio_id\": 1,\n  \"patente\": \"DEF456\",\n  \"inicio\": \"2026-05-25T17:00:00\",\n  \"duracion\": 7,\n  \"unidad_tiempo\": \"dias\"\n}"
+              "raw": "{\n  \"espacio_id\": 2,\n  \"patente\": \"TAR002\",\n  \"inicio\": \"2026-05-26T08:00:00\",\n  \"duracion\": 3,\n  \"unidad_tiempo\": \"horas\",\n  \"tipo_vehiculo\": \"AUTO\"\n}"
             },
             "url": {
               "raw": "{{base_url}}/ocupaciones/",
@@ -821,7 +1135,347 @@
                 ""
               ]
             },
-            "description": "Registra una ocupación con duración en días (máx: 30)."
+            "description": "AUTO 3h → costo_previsto = 9.000 Gs (3 × 3.000)."
+          },
+          "response": []
+        },
+        {
+          "name": "TAR-03 MOTO 2h → 2.000 Gs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"espacio_id\": 1,\n  \"patente\": \"TAR003\",\n  \"inicio\": \"2026-05-26T09:00:00\",\n  \"duracion\": 2,\n  \"unidad_tiempo\": \"horas\",\n  \"tipo_vehiculo\": \"MOTO\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                ""
+              ]
+            },
+            "description": "MOTO 2h → costo_previsto = 2.000 Gs (2 × 1.000)."
+          },
+          "response": []
+        },
+        {
+          "name": "TAR-04 BICI_DELIVERY → 0 Gs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"espacio_id\": 3,\n  \"patente\": \"TAR004\",\n  \"inicio\": \"2026-05-26T08:00:00\",\n  \"duracion\": 5,\n  \"unidad_tiempo\": \"horas\",\n  \"tipo_vehiculo\": \"BICI_DELIVERY\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                ""
+              ]
+            },
+            "description": "BICI_DELIVERY cualquier duración → costo_previsto = 0 Gs (exonerado)."
+          },
+          "response": []
+        },
+        {
+          "name": "TAR-09 Exactitud (MOTO 60 min) → cobro 1h (1.000 Gs)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"espacio_id\": 3,\n  \"patente\": \"TAR003\",\n  \"inicio\": \"2026-05-26T16:00:00\",\n  \"duracion\": 1,\n  \"unidad_tiempo\": \"horas\",\n  \"tipo_vehiculo\": \"MOTO\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                ""
+              ]
+            },
+            "description": "Registra 1h MOTO. Finalizar a los 60 min exactos."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.id) {",
+                  "    pm.collectionVariables.set(\"ocupacion_tar09_id\", jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "TAR-09 Finalizar a los 60 min exactos → ver cobro 1h",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fin_real\": \"2026-05-26T17:00:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/{{ocupacion_tar09_id}}/finalizar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                "{{ocupacion_tar09_id}}",
+                "finalizar"
+              ]
+            },
+            "description": "costo_calculado debe ser 1.000 Gs (ceil(60/60)=1h)."
+          },
+          "response": []
+        },
+        {
+          "name": "TAR-05 AUTO fracción parcial 1.5h → 6.000 Gs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"espacio_id\": 2,\n  \"patente\": \"TAR005\",\n  \"inicio\": \"2026-05-26T10:00:00\",\n  \"duracion\": 2,\n  \"unidad_tiempo\": \"horas\",\n  \"tipo_vehiculo\": \"AUTO\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                ""
+              ]
+            },
+            "description": "AUTO 2h → costo_previsto = 6.000 Gs (2 × 3.000). Luego finalizar con fin_real = +1.5h real para ver costo_calculado = 6.000 Gs (ceil(1.5h) = 2h)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.id) {",
+                  "    pm.collectionVariables.set(\"ocupacion_tar05_id\", jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "TAR-06 Finalizar TAR-05 con hora exacta → ver costo_calculado",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fin_real\": \"2026-05-26T11:30:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/{{ocupacion_tar05_id}}/finalizar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                "{{ocupacion_tar05_id}}",
+                "finalizar"
+              ]
+            },
+            "description": "Finaliza la ocupación TAR-05 a los 90 min reales (1.5h). costo_calculado debe ser 6.000 Gs (ceil(1.5)=2h × 3.000)."
+          },
+          "response": []
+        },
+        {
+          "name": "TAR-07 Sub-hora (45 min) → cobro 1h (3.000 Gs)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"espacio_id\": 1,\n  \"patente\": \"TAR001\",\n  \"inicio\": \"2026-05-26T14:00:00\",\n  \"duracion\": 1,\n  \"unidad_tiempo\": \"horas\",\n  \"tipo_vehiculo\": \"AUTO\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                ""
+              ]
+            },
+            "description": "Registra 1h. Luego finalizar a los 45 min."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.id) {",
+                  "    pm.collectionVariables.set(\"ocupacion_tar07_id\", jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "TAR-07 Finalizar a los 45 min → ver cobro 1h",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fin_real\": \"2026-05-26T14:45:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/{{ocupacion_tar07_id}}/finalizar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                "{{ocupacion_tar07_id}}",
+                "finalizar"
+              ]
+            },
+            "description": "costo_calculado debe ser 3.000 Gs (ceil(45/60)=1h)."
+          },
+          "response": []
+        },
+        {
+          "name": "TAR-08 Sobre-hora (66 min) → cobro 2h (6.000 Gs)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"espacio_id\": 2,\n  \"patente\": \"TAR002\",\n  \"inicio\": \"2026-05-26T14:00:00\",\n  \"duracion\": 1,\n  \"unidad_tiempo\": \"horas\",\n  \"tipo_vehiculo\": \"AUTO\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                ""
+              ]
+            },
+            "description": "Registra 1h. Luego finalizar a las 1.1h (66 min)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.id) {",
+                  "    pm.collectionVariables.set(\"ocupacion_tar08_id\", jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "TAR-08 Finalizar a los 66 min → ver cobro 2h",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fin_real\": \"2026-05-26T15:06:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ocupaciones/{{ocupacion_tar08_id}}/finalizar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ocupaciones",
+                "{{ocupacion_tar08_id}}",
+                "finalizar"
+              ]
+            },
+            "description": "costo_calculado debe ser 6.000 Gs (ceil(66/60)=2h)."
           },
           "response": []
         }
@@ -898,6 +1552,27 @@
     },
     {
       "key": "disp_hasta",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ocupacion_tar05_id",
+      "value": "",
+      "type": "string",
+      "description": "ID devuelto por TAR-05."
+    },
+    {
+      "key": "ocupacion_tar07_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ocupacion_tar08_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ocupacion_tar09_id",
       "value": "",
       "type": "string"
     }

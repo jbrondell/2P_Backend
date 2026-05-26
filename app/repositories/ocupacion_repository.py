@@ -57,7 +57,7 @@ class OcupacionRepository:
 
     def hay_solapamiento(self, espacio_id: int, inicio: datetime, fin: datetime, excluir_id: Optional[int] = None) -> bool:
         fin_ocupacion = Ocupacion.inicio + func.make_interval(
-            0, 0, 0, 0, 0, Ocupacion.duracion_minutos
+            0, 0, 0, 0, Ocupacion.duracion_horas, 0
         )
 
         query = self.db.query(Ocupacion).filter(
@@ -76,7 +76,7 @@ class OcupacionRepository:
 
     def hay_solapamiento_por_vehiculo(self, vehiculo_id: int, inicio: datetime, fin: datetime, excluir_id: Optional[int] = None) -> bool:
         fin_ocupacion = Ocupacion.inicio + func.make_interval(
-            0, 0, 0, 0, 0, Ocupacion.duracion_minutos
+            0, 0, 0, 0, Ocupacion.duracion_horas, 0
         )
 
         query = self.db.query(Ocupacion).filter(
@@ -101,7 +101,7 @@ class OcupacionRepository:
             .filter(
                 Ocupacion.activa == True,
                 Ocupacion.inicio < hasta,
-                (Ocupacion.inicio + func.make_interval(0, 0, 0, 0, 0, Ocupacion.duracion_minutos)) > desde,
+                (Ocupacion.inicio + func.make_interval(0, 0, 0, 0, Ocupacion.duracion_horas, 0)) > desde,
             )
             .all()
         )
@@ -126,10 +126,12 @@ class OcupacionRepository:
         return ocupacion
 
 
-    def finalizar(self, ocupacion: Ocupacion, fin_real: Optional[datetime] = None) -> Ocupacion:
+    def finalizar(self, ocupacion: Ocupacion, fin_real: Optional[datetime] = None, costo_calculado: Optional[int] = None) -> Ocupacion:
         ocupacion.fin_real = fin_real or datetime.now()
         ocupacion.estado = "FINALIZADA"
         ocupacion.activa = False
+        if costo_calculado is not None:
+            ocupacion.costo_calculado = costo_calculado
         self.db.commit()
         self.db.refresh(ocupacion)
         return ocupacion
